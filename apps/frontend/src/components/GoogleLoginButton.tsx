@@ -1,6 +1,7 @@
 import { GoogleLogin } from "@react-oauth/google";
 
-const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
+// These VITE_* values are public build-time frontend configuration, never secrets.
+const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
 export default function GoogleLoginButton({ onSuccess }: { onSuccess?: () => void }) {
   return (
@@ -34,8 +35,8 @@ export default function GoogleLoginButton({ onSuccess }: { onSuccess?: () => voi
 
           localStorage.setItem("token", data.token);
           localStorage.setItem("user", JSON.stringify(data.user));
-          onSuccess?.();
-          if (!onSuccess) window.location.assign("/game");
+          if (onSuccess) onSuccess();
+          else window.location.assign("/game");
         } catch (error) {
           console.error("Login failed:", error);
         }
