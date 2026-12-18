@@ -8,7 +8,7 @@ if (!SECRET) throw new Error("JWT_SECRET is not configured");
 
 function checkUser(token: string): string | null {
   try {
-    const decoded = jwt.verify(token, SECRET);
+    const decoded = jwt.verify(token, SECRET!);
     if (typeof decoded === "string" || typeof decoded.sub !== "string") return null;
     return decoded.sub;
   } catch {
